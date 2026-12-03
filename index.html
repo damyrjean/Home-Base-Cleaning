@@ -1342,8 +1342,22 @@
 
   const quoteForm = document.getElementById('quoteForm');
   const formStatus = document.getElementById('formStatus');
+  const dateInput = document.getElementById('date');
+
+  function checkDate(){
+    const now = new Date();
+    // toISOString is UTC, so shift by the offset to get the customer's local date
+    dateInput.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    dateInput.setCustomValidity(dateInput.validity.rangeUnderflow ? 'Please choose today or a future date.' : '');
+  }
+  checkDate();
+  dateInput.addEventListener('focus', checkDate);
+  dateInput.addEventListener('input', checkDate);
+
   quoteForm.addEventListener('submit', async (e)=>{
     e.preventDefault();
+    checkDate();
+    if(!dateInput.reportValidity()) return;
     const btn = quoteForm.querySelector('button[type="submit"]');
     btn.disabled = true;
     btn.textContent = 'Sending…';
@@ -1353,7 +1367,7 @@
       const res = await fetch(quoteForm.action, { method:'POST', body:new FormData(quoteForm), headers:{ Accept:'application/json' } });
       if(!res.ok || (await res.json()).ok !== true) throw new Error('Formspree did not confirm the submission');
       quoteForm.reset();
-      formStatus.textContent = 'Thank you! Your quote request has been received. We\'ll be in touch within one business hour.';
+      formStatus.textContent = 'Thank You for Choosing Home Base Cleaning Co! Your quote request has been successfully received. We appreciate the opportunity to serve you! Our team will review your request and contact you within one business hour.';
       formStatus.className = 'area-result show yes';
     }catch(err){
       formStatus.textContent = 'Sorry, your request didn\'t go through. Please try again or call us at (386) 244-9189.';
