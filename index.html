@@ -168,12 +168,6 @@
   }
   .btn-secondary:hover{background:var(--paper-2); transform:translateY(-1px);}
 
-  .hero-proof{
-    display:flex; gap:24px; margin-top:36px; flex-wrap:wrap;
-  }
-  .hero-proof .stat{min-width:90px;}
-  .hero-proof .stat .num{font-family:'Fraunces',serif; font-size:1.5rem; font-weight:600;}
-  .hero-proof .stat .lbl{font-size:0.76rem; color:var(--ink-70); margin-top:2px;}
 
   /* ---------- SIGNATURE: wipe reveal ---------- */
   .wipe-card{
@@ -450,32 +444,6 @@
   .tip-card p{font-size:0.86rem; color:var(--ink-70); margin-top:10px; line-height:1.55;}
   .tip-read{margin-top:16px; font-size:0.82rem; font-weight:600; color:var(--sage-deep); display:flex; align-items:center; gap:6px;}
 
-  /* ---------- TESTIMONIALS ---------- */
-  .testi-grid{
-    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
-  }
-  @media (max-width:860px){ .testi-grid{grid-template-columns:1fr;} }
-  .testi-card{
-    background:var(--paper-2); border-radius:10px; padding:28px;
-    border:1px solid var(--line);
-  }
-  .stars{display:flex; gap:3px; margin-bottom:16px;}
-  .stars svg{width:15px; height:15px; color:var(--citrus);}
-  .testi-card p.quote{font-size:0.95rem; line-height:1.6; color:var(--ink);}
-  .testi-who{display:flex; align-items:center; gap:12px; margin-top:20px;}
-  .testi-avatar{
-    width:36px; height:36px; border-radius:50%; background:var(--sage);
-    display:flex; align-items:center; justify-content:center; color:var(--paper);
-    font-family:'Fraunces',serif; font-weight:600; font-size:0.9rem;
-  }
-  .testi-who .name{font-size:0.86rem; font-weight:600;}
-  .testi-who .loc{font-size:0.78rem; color:var(--ink-70);}
-  .review-badge{
-    display:inline-flex; align-items:center; gap:10px; margin-top:18px;
-    font-size:0.85rem; color:var(--ink-70);
-  }
-  .review-badge svg{width:16px; height:16px; color:var(--citrus);}
-
   /* ---------- CTA BAND ---------- */
   .cta-band{
     background:var(--sage-deep); color:var(--paper); border-radius:14px;
@@ -540,7 +508,6 @@
       <a href="#area">Service area</a>
       <a href="#prep">Prep guide</a>
       <a href="#faq">FAQ</a>
-      <a href="#reviews">Reviews</a>
       <a href="#tips">Tips</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -560,11 +527,6 @@
         <div class="hero-ctas">
           <a href="#contact" class="btn-primary">Get a free quote</a>
           <a href="#pricing" class="btn-secondary">See pricing</a>
-        </div>
-        <div class="hero-proof">
-          <div class="stat"><div class="num">4.9<span style="font-size:1rem;">/5</span></div><div class="lbl">from 1,200+ cleanings</div></div>
-          <div class="stat"><div class="num">100%</div><div class="lbl">satisfaction guarantee</div></div>
-          <div class="stat"><div class="num">24hr</div><div class="lbl">re-clean turnaround</div></div>
         </div>
       </div>
 
@@ -1007,27 +969,6 @@
     </div>
   </section>
 
-  <!-- LEAVE A REVIEW -->
-  <section id="reviews">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Reviews</span>
-        <h2>Had a great clean? Tell others.</h2>
-        <p>We're a growing local business, and word of mouth is how most new clients find us. If you've had a good experience, a quick review means a lot — to us and to your cleaning team.</p>
-      </div>
-      <div class="cta-band reveal" style="background:var(--white); border:1px solid var(--line); color:var(--ink); padding:44px;">
-        <div>
-          <h2 style="font-size:1.5rem; color:var(--ink);">Leave a review</h2>
-          <p style="color:var(--ink-70); margin-top:10px; font-size:0.95rem; max-width:44ch;">Pick whichever platform you use most — both take under a minute.</p>
-        </div>
-        <div style="display:flex; gap:14px; flex-wrap:wrap;">
-          <a href="#" class="btn-primary" style="background:var(--ink); border-color:var(--ink);">Review us on Google</a>
-          <a href="#" class="btn-secondary">Review us on Yelp</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- TIPS / BLOG -->
   <section id="tips" style="background:var(--paper-2);">
     <div class="wrap">
@@ -1177,7 +1118,6 @@
           <li><a href="#pricing">Pricing</a></li>
           <li><a href="#prep">Prep guide</a></li>
           <li><a href="#faq">FAQ</a></li>
-          <li><a href="#reviews">Reviews</a></li>
           <li><a href="#tips">Tips</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
