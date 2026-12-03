@@ -474,6 +474,8 @@
   }
   .foot-legal{display:flex; gap:18px; flex-wrap:wrap;}
 
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;}
+  @media (max-width:800px){ .contact-grid{grid-template-columns:minmax(0,1fr); gap:40px;} }
   .form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
   @media (max-width:520px){ .form-row{grid-template-columns:1fr;} }
   .quote-form{
@@ -484,11 +486,18 @@
     letter-spacing:0.05em; color:var(--ink-70); margin-bottom:6px; margin-top:16px;
   }
   .quote-form label:first-of-type{margin-top:0;}
+  .quote-form .form-row{margin-top:16px;}
   .quote-form input, .quote-form select, .quote-form textarea{
     width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:6px;
     font-family:'Inter',sans-serif; font-size:0.92rem; background:var(--paper); color:var(--ink);
   }
   .quote-form textarea{resize:vertical; min-height:80px;}
+  .quote-form input, .quote-form select, .quote-form textarea{min-width:0; scroll-margin-top:140px;}
+  /* iOS zooms the page when a focused field is under 16px */
+  @media (max-width:800px){
+    .quote-form{padding:24px;}
+    .quote-form input, .quote-form select, .quote-form textarea{font-size:16px;}
+  }
   .quote-form .btn-primary{width:100%; margin-top:22px;}
   .form-note{font-size:0.78rem; color:var(--ink-70); margin-top:12px; text-align:center;}
 </style>
@@ -1021,7 +1030,7 @@
 
   <!-- CONTACT -->
   <section id="contact">
-    <div class="wrap" style="display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;">
+    <div class="wrap contact-grid">
       <div class="reveal">
         <span class="eyebrow">Get a quote</span>
         <h2 style="font-size:2rem;">Tell us about your home.</h2>
@@ -1042,23 +1051,24 @@
         </div>
       </div>
 
-      <form class="quote-form reveal" onsubmit="return false;">
-        <label for="name">Full name</label>
-        <input id="name" type="text" placeholder="Jordan Ellis" required>
+      <form class="quote-form reveal" id="quoteForm" action="https://formspree.io/f/mzegpgeg" method="POST">
+        <label for="name">Full name *</label>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="Jordan Ellis" required pattern=".*\S.*" title="Enter your full name.">
 
         <div class="form-row">
           <div>
-            <label for="email">Email</label>
-            <input id="email" type="email" placeholder="jordan@email.com" required>
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="jordan@email.com" required>
           </div>
           <div>
-            <label for="phone">Phone</label>
-            <input id="phone" type="tel" placeholder="(555) 012-3456">
+            <label for="phone">Phone *</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 012-3456" required pattern="(\D*\d){10,15}\D*" title="Enter a phone number with area code.">
           </div>
         </div>
 
-        <label for="service">Service type</label>
-        <select id="service">
+        <label for="service">Service type *</label>
+        <select id="service" name="service" required>
+          <option value="">Select a service</option>
           <option>Standard Clean</option>
           <option>Deep Clean</option>
           <option>Move In / Move Out</option>
@@ -1067,25 +1077,56 @@
           <option>Vacation Rental Turnover</option>
         </select>
 
+        <label for="address">Property address or ZIP code *</label>
+        <input id="address" name="address" type="text" autocomplete="postal-code" placeholder="33028" required pattern="(.*\D)?\d{5}(-\d{4})?\s*" title="Enter a 5-digit ZIP code, or an address that ends with one.">
+
         <div class="form-row">
           <div>
-            <label for="size">Home size</label>
-            <select id="size">
+            <label for="propertyType">Property type</label>
+            <select id="propertyType" name="property_type">
+              <option value="">Select a type</option>
+              <option>House</option>
+              <option>Apartment / Condo</option>
+              <option>Townhouse</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="size">Approx. size</label>
+            <select id="size" name="property_size">
+              <option value="">Select a size</option>
               <option>Studio / 1 Bed</option>
               <option>2–3 Bed</option>
               <option>4+ Bed</option>
             </select>
           </div>
+        </div>
+
+        <div class="form-row">
           <div>
             <label for="date">Preferred date</label>
-            <input id="date" type="date">
+            <input id="date" name="preferred_date" type="date">
+          </div>
+          <div>
+            <label for="frequency">Frequency</label>
+            <select id="frequency" name="frequency">
+              <option value="">Select frequency</option>
+              <option>One-time</option>
+              <option>Weekly</option>
+              <option>Biweekly</option>
+              <option>Monthly</option>
+            </select>
           </div>
         </div>
 
         <label for="notes">Anything we should know?</label>
-        <textarea id="notes" placeholder="Pets, gate codes, problem areas..."></textarea>
+        <textarea id="notes" name="details" placeholder="Pets, gate codes, problem areas..."></textarea>
+
+        <!-- Honeypot: Formspree discards submissions that fill this in -->
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
         <button type="submit" class="btn-primary">Request my quote</button>
+        <div id="formStatus" role="status"></div>
         <p class="form-note">We'll reply within one business hour with a firm price — no account needed.</p>
       </form>
     </div>
@@ -1217,6 +1258,7 @@
     const addonNames = Array.from(qbAddonsWrap.querySelectorAll('input:checked')).map(cb=>cb.closest('.qb-addon').querySelector('span').textContent);
     const summary = `Quote builder: ${qbBeds.value} bed / ${qbFullBath.value} full bath / ${qbHalfBath.value} half bath / ${Number(qbSqft.value).toLocaleString('en-US')} sqft — ${activeFreq.label}${addonNames.length ? ' — Add-ons: ' + addonNames.join(', ') : ''} — Estimated total: ${document.getElementById('qbTotal').textContent}`;
     if(notes) notes.value = summary;
+    document.getElementById('frequency').value = { 'One time':'One-time', 'Weekly':'Weekly', 'Every other week':'Biweekly', 'Every 4 weeks':'Monthly' }[activeFreq.label];
   });
 
   document.querySelectorAll('.quote-preset').forEach(btn=>{
@@ -1297,6 +1339,29 @@
 
   zipCheckBtn.addEventListener('click', checkZip);
   zipInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') checkZip(); });
+
+  const quoteForm = document.getElementById('quoteForm');
+  const formStatus = document.getElementById('formStatus');
+  quoteForm.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const btn = quoteForm.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    formStatus.className = '';
+    formStatus.textContent = '';
+    try{
+      const res = await fetch(quoteForm.action, { method:'POST', body:new FormData(quoteForm), headers:{ Accept:'application/json' } });
+      if(!res.ok || (await res.json()).ok !== true) throw new Error('Formspree did not confirm the submission');
+      quoteForm.reset();
+      formStatus.textContent = 'Thank you! Your quote request has been received. We\'ll be in touch within one business hour.';
+      formStatus.className = 'area-result show yes';
+    }catch(err){
+      formStatus.textContent = 'Sorry, your request didn\'t go through. Please try again or call us at (386) 244-9189.';
+      formStatus.className = 'area-result show no';
+    }
+    btn.disabled = false;
+    btn.textContent = 'Request my quote';
+  });
 </script>
 
 </body>

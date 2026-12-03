@@ -17,7 +17,7 @@ Single file: `index.html`. No build step. Open it in a browser or host it anywhe
 - **Service ZIPs:** edit the `serviceZips` list in the script near the bottom.
 - **Prices:** edit `RATE` in the script and the amounts on the pricing cards.
 - **Privacy / Terms:** footer links are placeholders.
-- **Contact form:** not connected yet, so submissions go nowhere. Hook it up to Formspree or Netlify Forms, or a mailto link.
+- **Contact form:** sends to Formspree. Change the notification email in the Formspree dashboard.
 
 ## Contact
 (386) 244-9189 · info@homebase-services.com
