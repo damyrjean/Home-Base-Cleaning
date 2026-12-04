@@ -1,8 +1,8 @@
 # Home Base Cleaning
 
-Website for Home Base Cleaning LLC, a residential cleaning business in Florida.
+Website for Home Base Cleaning Co LLC, which coordinates cleaning by independent providers in Volusia and Flagler Counties, Florida.
 
-Single file: `index.html`. No build step. Open it in a browser or host it anywhere static (GitHub Pages, Netlify).
+The site is `index.html`, plus `privacy.html` and `terms.html`. No build step. Open it in a browser or host it anywhere static (GitHub Pages, Netlify).
 
 ## Sections
 - Logo in header, footer and browser tab (embedded in the file)
@@ -14,9 +14,10 @@ Single file: `index.html`. No build step. Open it in a browser or host it anywhe
 - Schema.org LocalBusiness data for search
 
 ## Things to update
-- **Service ZIPs:** edit the `serviceZips` list in the script near the bottom.
+- **Service ZIPs:** edit the `serviceZips` and `confirmZips` lists in the script near the bottom.
 - **Prices:** edit `RATE` in the script and the amounts on the pricing cards.
-- **Privacy / Terms:** footer links are placeholders.
+- **Privacy / Terms:** `privacy.html` and `terms.html` are temporary. Replace them with attorney-reviewed policies.
+- **Access codes:** never collect gate, alarm, lockbox or door codes here. Keep the notes box read-only and do not add free-text fields.
 - **Contact form:** sends to Formspree. Change the notification email in the Formspree dashboard.
 
 ## Contact
