@@ -543,7 +543,22 @@
   .wipe-layer{position:relative; clip-path:none;}
   .wipe-handle, .wipe-caption{display:none;}
 </style></noscript>
-</head>
+<style>
+.savings-panel{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:4vw;background:#e4eee7;color:#20312a;padding:clamp(20px,4vw,60px);border-radius:14px;scroll-margin-top:110px}
+.sav-copy .mono{font-size:12px;letter-spacing:.12em;font-weight:600}
+.sav-copy h2{font-size:clamp(32px,3.4vw,52px);margin:16px 0}
+.sav-copy p,.sav-example p{line-height:1.55;margin:14px 0;font-size:16px}
+.sav-copy .btn-primary{margin-top:8px;color:white;position:static}
+.sav-copy .service-link:after{display:none}
+.sav-example{background:#fffdf7;border-radius:10px;padding:clamp(16px,2vw,32px)}
+.sav-example h3{font:600 22px Georgia;margin-bottom:12px}
+.sav-example>div{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d9dfd6;padding:13px 0;gap:8px}
+.sav-example b{display:block;color:#436553;font-size:14px}
+.sav-example strong{font:600 28px Georgia}
+.sav-example p{font-size:15px;margin-bottom:0}
+#scheduleHelp,.qb-label-row+small{display:block;margin:8px 0 14px;line-height:1.5}
+@media(max-width:800px){.savings-panel{grid-template-columns:1fr}}
+</style></head>
 <body>
 <a href="#top" class="skip-link">Skip to main content</a>
 
@@ -647,9 +662,10 @@
         <div class="service-card">
           <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/></svg></div>
           <h3>Recurring Maintenance</h3>
-          <p>A standard clean weekly, every other week, or every 4 weeks.</p>
-          <p id="recurring-benefit">After three completed, paid visits, choose a free add-on for visit four. We’ll clean inside your fridge or sweep your garage or patio.</p>
-          <div class="from">from $140/visit for 1 bed, 1 bath, 500 sq ft</div>
+<p>Save <strong>10% weekly</strong> or <strong>5% every other week</strong> on each Standard Clean. Every 4 weeks is regular price.</p>
+<p id="recurring-benefit">The same percentage comes off the regular price each visit. Discounts never stack.</p>
+
+
           <a class="service-link" href="#quoteForm" data-service="Standard Clean" aria-describedby="recurring-benefit" aria-label="Get a quote for Recurring Maintenance">Get a quote <svg viewBox="0 0 24 24" fill="none" width="14" height="14"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <div class="service-card">
@@ -795,7 +811,7 @@
           <tr><th scope="row">5 bed, 4 bath, 3,500 sq ft</th><td>$315</td><td>$405</td><td>$465</td></tr>
         </tbody>
       </table>
-      <p class="price-note">Deep Clean and Move In / Move Out prices also depend on your home's condition. Weekly, every-other-week, and every-4-week visits are estimated at the same price per visit, and each visit's price is confirmed separately. Use the quote builder to get an estimate for your home.</p>
+<p class="price-note">Examples show regular prices. Weekly Standard Cleans save 10% per visit and every other week saves 5%. Add-ons are priced separately. Deep Clean and Move In / Move Out prices also depend on your home's condition.</p>
     </div>
   </section>
 
@@ -828,11 +844,11 @@
           </div>
 
           <div class="qb-field">
-            <div class="qb-label-row"><strong id="qbFreqLabel">Frequency</strong></div><small>Every completed, paid Standard Clean counts toward a <a href="#loyalty">free add-on on visit four</a>.</small>
+<div class="qb-label-row"><strong id="qbFreqLabel">Frequency</strong></div><small>Each discount applies once per visit to the regular Standard Clean price. It never increases or applies to add-ons.</small>
             <div class="qb-freq" id="qbFreq" role="group" aria-labelledby="qbFreqLabel">
               <button type="button" class="qb-freq-opt is-active" data-label="One time" aria-pressed="true">One time</button>
-              <button type="button" class="qb-freq-opt" data-label="Weekly" aria-pressed="false">Weekly</button>
-              <button type="button" class="qb-freq-opt" data-label="Every other week" aria-pressed="false">Every other week</button>
+              <button type="button" class="qb-freq-opt" data-label="Weekly" aria-pressed="false">Weekly · 10% off</button>
+              <button type="button" class="qb-freq-opt" data-label="Every other week" aria-pressed="false">Every other week · 5% off</button>
               <button type="button" class="qb-freq-opt" data-label="Every 4 weeks" aria-pressed="false">Every 4 weeks</button>
             </div>
           </div>
@@ -851,9 +867,10 @@
 
         <div class="qb-summary">
           <span class="plan mono" style="color:var(--citrus);" id="qbTitle">Standard Clean estimate</span>
-          <div class="qb-line"><span>Base clean</span><span class="mono" id="qbBase">$0</span></div>
+          <div class="qb-line"><span>Regular price</span><span class="mono" id="qbBase">$0</span></div>
+<div class="qb-line" id="discountRow"><span id="scheduleLabel">Schedule savings</span><span class="mono" id="savings">$0</span></div>
           <div class="qb-line"><span>Add-ons</span><span class="mono" id="qbAddonsTotal">$0</span></div>
-          <div class="qb-total" role="status"><span>Estimated total</span><span class="mono" id="qbTotal">$0</span></div>
+          <div class="qb-total" role="status"><span>Per visit</span><span class="mono" id="qbTotal">$0</span></div>
           <p class="qb-per-visit" id="qbPerVisit"></p>
           <a href="#contact" class="btn-primary" id="qbSubmit" style="display:block; width:100%; text-align:center; margin-top:20px;">Request this quote</a>
           <p class="form-note">This is an estimate. We'll send you a final price to accept before any cleaning begins.</p>
@@ -985,7 +1002,7 @@
           <summary>When is my card charged?<span class="plus"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
           <p>Not when you accept your price, and there's no deposit. No earlier than 5 days before your cleaning, we'll email you a link to our payment processor's secure page, where you approve a temporary hold for the price you accepted. A hold is not a charge. Your date is confirmed only once a valid hold is in place, at least 24 hours before your cleaning. We charge your card only after your cleaning is completed, and never more than the price you accepted in writing. If your cleaning doesn't go ahead, we cancel the hold.</p>
         </details>
-        <details class="faq-item" id="faq-frequency">
+<details class="faq-item"><summary>Does my discount grow with each visit?</summary><p>No. If your regular Standard Clean is $200, weekly service is $180 each time. The next visit is still $180, not $162. Every other week is $190 per visit. Add-ons are extra.</p></details>        <details class="faq-item" id="faq-frequency">
           <summary>How often should I have my home cleaned?<span class="plus"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
           <p>Weekly makes sense if you have pets, kids, or a busy house. Every other week is often enough for a smaller or quieter home. If the floors or bathrooms need it sooner, book more often.</p>
         </details>
@@ -1122,16 +1139,16 @@
               <option>Every other week</option>
               <option>Every 4 weeks</option>
             </select>
-            <small>Recurring Standard Cleans count toward a <a href="#loyalty">free add-on on visit four</a> after three completed, paid visits.</small>
+<small id="scheduleHelp" aria-live="polite"></small>
           </div>
         </div>
 
-        <label for="loyaltyReward">Loyalty reward (if you've earned one)</label>
-        <select id="loyaltyReward" name="loyalty_reward">
-          <option value="">None</option>
-          <option data-in-move>Inside fridge</option>
-          <option>Garage / patio sweep</option>
-        </select>
+
+
+
+
+
+
 
         <label for="notes">Your quote builder choices</label>
         <textarea id="notes" name="details" readonly placeholder="Filled in by the quote builder above"></textarea>
@@ -1150,16 +1167,26 @@
   <!-- LOYALTY -->
   <section class="loyalty">
     <div class="wrap">
-      <div class="price-card" id="loyalty">
-        <h3>Loyalty reward</h3>
-        <p class="desc">Enjoy a complimentary cleaning add-on after your first three eligible cleanings with Home Base Cleaning Co LLC.</p>
-        <p class="desc"><strong>Earn it:</strong> complete and pay for three eligible cleanings. Canceled, fully refunded, and partly completed visits don't count, including any we cut short. If a visit was partly refunded, the owners will review whether it counts.</p>
-        <p class="desc"><strong>Eligible cleanings:</strong> Standard Clean (including recurring visits), Deep Clean, and Move In / Move Out.</p>
-        <p class="desc"><strong>Use it:</strong> on your fourth eligible cleaning or a later one, choose one: inside fridge or garage / patio sweep. Your reward can't be something your service already includes, so choose the sweep for Move In / Move Out. We won't charge you for an add-on your reward covers.</p>
-        <p class="desc"><strong>Keep it:</strong> your reward carries forward until you use it. It also carries forward if your fourth cleaning doesn't take place, or if we cancel it, refund it, or cut it short. If your fourth cleaning is partly refunded, your reward carries forward and the owners will review it.</p>
-        <p class="desc"><strong>Limits:</strong> each service address can have one unused reward at a time. If you move, your unused reward moves with you. Rewards don't stack: each address can still have only one unused reward. If your new address already has one, the owners will review it. After you use a reward, you can earn another. It's a complimentary add-on, not a free cleaning or a recurring discount. It has no cash value and can't be combined with any discount.</p>
-        <p class="desc">To use it, choose your reward in the <a href="#contact">quote form</a>, not the quote builder, and we'll confirm it when we reply. Recurring customers can email us instead, with no new quote form.</p>
-      </div>
+<div id="loyalty" class="savings-panel">
+<div class="sav-copy"><div class="mono">RECURRING STANDARD CLEANING</div>
+<h2>Recurring savings</h2>
+<p>Choose weekly cleaning for <strong>10% off</strong> or every other week for <strong>5% off</strong>. Recurring customers get priority scheduling, subject to availability.</p>
+<p>We apply the discount once to the regular price each time. The percentage stays the same, and discounts never stack. Add-ons stay at regular price.</p>
+<a href="#quoteForm" class="btn-primary service-link" data-service="Standard Clean">Get a recurring quote</a></div>
+<div class="sav-example"><h3>For a $200 Standard Clean</h3>
+<div><span>Weekly <b>10% off</b></span><strong>$180</strong></div>
+<div><span>Every other week <b>5% off</b></span><strong>$190</strong></div>
+<div><span>Every 4 weeks <b>Regular price</b></span><strong>$200</strong></div>
+<p>With the same weekly service, you pay $180 on visit one, $180 on visit two and $180 on visit three.</p></div></div>
+
+
+
+
+
+
+
+
+
     </div>
   </section>
 
@@ -1180,7 +1207,7 @@
           <li><a href="#services">Standard Clean</a></li>
           <li><a href="#services">Deep Clean</a></li>
           <li><a href="#services">Move In / Out</a></li>
-          <li><a href="#services">Recurring</a><br><a href="#loyalty">Free add-on after 3 paid, completed visits</a></li>
+<li><a href="#loyalty">Recurring savings</a><br>10% weekly or 5% every other week</li>
           <li><a href="#services">Vacation Rental Turnover</a></li>
         </ul>
       </div>
@@ -1231,7 +1258,7 @@
   // unrounded standard price x 1.3, rounded to $5 (Move In / Move Out then adds $60 for oven and fridge). Keep those cards and the example table in step with RATE.
   const RATE = { base:100, perBedroom:12, perFullBath:12, perHalfBath:6, perSqFt:0.03 };
   const SERVICE = 'Standard Clean';
-  const REWARD_SERVICES = ['Standard Clean', 'Deep Clean', 'Move In / Move Out'];
+
   const qbBeds = document.getElementById('qbBeds');
   const qbFullBath = document.getElementById('qbFullBath');
   const qbHalfBath = document.getElementById('qbHalfBath');
@@ -1241,10 +1268,10 @@
   const formNotes = document.getElementById('notes');
   const formService = document.getElementById('service');
   const formFreq = document.getElementById('frequency');
-  const formReward = document.getElementById('loyaltyReward');
+
 
   const picked = group => group.querySelector('.is-active').dataset.label;
-  function fmtMoney(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+function fmtMoney(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2})}
 
   // True from "Request this quote" until the form is sent
   let quoteInForm = false;
@@ -1262,7 +1289,7 @@
       const beds = Number(qbBeds.value);
       formFreq.value = picked(qbFreq);
       document.getElementById('size').value = beds <= 1 ? 'Studio / 1 Bed' : beds <= 3 ? '2 or 3 Bed' : '4+ Bed';
-      syncReward();
+      
     }
     document.getElementById('qbBedsVal').textContent = qbBeds.value;
     document.getElementById('qbFullBathVal').textContent = qbFullBath.value;
@@ -1280,32 +1307,41 @@
     qbAddonsWrap.querySelectorAll('input[type="checkbox"]').forEach(cb=>{
       const price = Number(cb.dataset.price);
       const option = cb.closest('.qb-addon');
-      const rewarded = formReward.value === option.querySelector('span').textContent;
-      cb.disabled = rewarded;
-      option.querySelector('em').textContent = rewarded ? 'Reward' : price ? '+$' + price : 'TBD';
-      if(cb.checked && !rewarded) addonsTotal += price;
+if(cb.checked) addonsTotal += price;
+
+
+
     });
 
     document.getElementById('qbBase').textContent = fmtMoney(base);
     document.getElementById('qbAddonsTotal').textContent = fmtMoney(addonsTotal);
-    document.getElementById('qbTotal').textContent = fmtMoney(base + addonsTotal);
+const frequency=picked(qbFreq);
+const percent=frequency==='Weekly'?10:frequency==='Every other week'?5:0;
+const savings=base*percent/100;
+document.getElementById('scheduleLabel').textContent=percent?percent+'% off this visit':'Schedule savings';
+document.getElementById('savings').textContent=(percent?'-':'')+fmtMoney(savings);
+document.getElementById('qbTotal').textContent=fmtMoney(base-savings+addonsTotal);
+const f=formFreq.value;
+document.getElementById('scheduleHelp').textContent=formService.value && formService.value!==SERVICE?'Recurring discounts apply only to Standard Cleans.':
+(f==='Weekly'||f==='Every other week')?(f==='Weekly'?'10%':'5%')+' off the regular Standard Clean price each visit. Discounts never stack. Add-ons are extra.':
+f?'Regular price. Weekly Standard Cleans save 10% and every other week saves 5%.':'Save 10% weekly or 5% every other week on Standard Cleans. The discount stays the same each visit.';
     document.getElementById('qbPerVisit').textContent = picked(qbFreq) === 'One time' ? 'One-time visit.' : 'Estimated price per visit, ' + picked(qbFreq).toLowerCase() + '.';
     if(fillForm){
       const addonNames = Array.from(qbAddonsWrap.querySelectorAll('input:checked:not(:disabled)')).map(cb=>cb.closest('.qb-addon').querySelector('span').textContent);
-      formNotes.value = `${service}: ${qbBeds.value} bed / ${qbFullBath.value} full bath / ${qbHalfBath.value} half bath / ${Number(qbSqft.value).toLocaleString('en-US')} sqft${addonNames.length ? '. Add-ons: ' + addonNames.join(', ') : ''}. Estimated total: ${document.getElementById('qbTotal').textContent}${picked(qbFreq) === 'One time' ? '' : ' per visit'}`;
+      formNotes.value = `${service}: ${qbBeds.value} bed / ${qbFullBath.value} full bath / ${qbHalfBath.value} half bath / ${Number(qbSqft.value).toLocaleString('en-US')} sqft${addonNames.length ? '. Add-ons: ' + addonNames.join(', ') : ''}. ${frequency}. ${percent}% off base price. Estimated total: ${document.getElementById('qbTotal').textContent}${picked(qbFreq) === 'One time' ? '' : ' per visit'}`;
     }
   }
 
-  // Rewards are for REWARD_SERVICES. Move In / Move Out already includes the fridge, which leaves the sweep.
-  function syncReward(){
-    formReward.disabled = formService.value !== '' && !REWARD_SERVICES.includes(formService.value);
-    if(formReward.disabled) formReward.value = '';
-    const fridge = formReward.querySelector('[data-in-move]');
-    fridge.disabled = formService.value === 'Move In / Move Out';
-    if(fridge.disabled && fridge.selected) formReward.value = 'Garage / patio sweep';
-  }
-  formService.addEventListener('change', syncReward);
-  formReward.addEventListener('change', recalcQuote);
+
+
+
+
+
+
+
+
+
+
 
   [qbBeds, qbFullBath, qbHalfBath, qbSqft].forEach(el=> el.addEventListener('input', recalcQuote));
   qbAddonsWrap.querySelectorAll('input[type="checkbox"]').forEach(cb=> cb.addEventListener('change', recalcQuote));
@@ -1321,7 +1357,7 @@
   }));
 
   // Changing the frequency in the form updates the estimate too
-  formFreq.addEventListener('change', ()=> qbFreq.querySelector(`[data-label="${formFreq.value}"]`)?.click());
+formFreq.addEventListener('change',()=>{if(!formFreq.value){quoteInForm=false;formNotes.value='';qbFreq.querySelector('.qb-freq-opt').click();return}qbFreq.querySelector('[data-label="'+formFreq.value+'"]')?.click()});
   // Another service in the form drops the Standard Clean estimate; choosing Standard Clean again brings it back
   formService.addEventListener('change', ()=>{
     if(formService.value !== SERVICE) formNotes.value = '';
@@ -1331,7 +1367,7 @@
   function restoreQuote(){
     const [freq, inForm] = qbState.value.split('|');
     quoteInForm = inForm === 'true';
-    syncReward();
+    
     restoring = true;
     qbFreq.querySelector(`[data-label="${freq}"]`)?.click();
     recalcQuote();
@@ -1484,7 +1520,7 @@
       const covered = serviceZips.includes(zip) || confirmZips.includes(zip);
       quoteForm.reset();
       quoteInForm = false;
-      syncReward();
+      
       recalcQuote();
       formStatus.textContent = !covered ? `Thanks for your request. Unfortunately ${zip} is outside our service area, so we can't schedule a cleaning there. We only cover Volusia and Flagler Counties, Florida.` : 'Thank you! We\'ve received your quote request and we\'ll look over the details. We aren\'t scheduling cleanings yet, so we\'ll reply by email about dates after we open.';
       formStatus.className = 'area-result show yes';
