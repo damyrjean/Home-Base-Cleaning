@@ -191,7 +191,7 @@
     overflow:hidden;
     border:1px solid var(--line);
     background:var(--white);
-    aspect-ratio:882/887;
+    aspect-ratio:944/1384;max-width:420px;margin-inline:auto;
     user-select:none;
     box-shadow:0 30px 60px -30px rgba(31,45,40,0.25);
   }
@@ -226,7 +226,7 @@
   }
   .wipe-tag.before{left:14px;}
   .wipe-tag.after{right:14px;}
-  .wipe-tag.example{top:auto; bottom:14px; left:14px; z-index:3; text-transform:none; letter-spacing:0;}
+
   .wipe-caption{
     text-align:center; font-size:0.8rem; color:var(--ink-70); margin-top:14px;
     font-family:'IBM Plex Mono',monospace; letter-spacing:0.02em;
@@ -586,14 +586,14 @@
       <div>
         <div class="wipe-card" id="wipeCard">
           <div class="wipe-layer wipe-before">
-            <img src="images/kitchen-before.webp" width="882" height="887" fetchpriority="high" alt="AI-generated illustration of a kitchen sink and counter before cleaning, with stains, drips and crumbs">
+            <img src="images/kitchen-before.webp" width="944" height="1384" fetchpriority="high" alt="Kitchen before cleaning, with debris on the floor near the cabinets">
             <span class="wipe-tag before">Before</span>
           </div>
           <div class="wipe-layer wipe-after">
-            <img src="images/kitchen-after.webp" width="882" height="887" fetchpriority="high" alt="AI-generated illustration of the same sink and counter after cleaning, with clear, shiny surfaces">
+            <img src="images/kitchen-after.webp" width="944" height="1384" fetchpriority="high" alt="Kitchen after cleaning, with a clear floor beside the sink">
             <span class="wipe-tag after">After</span>
           </div>
-          <span class="wipe-tag example">Illustrative example</span>
+          
           <div class="wipe-handle" id="wipeHandle" role="slider" tabindex="0" aria-label="Compare the kitchen before and after" aria-valuemin="4" aria-valuemax="96" aria-valuenow="50">
             <div class="wipe-grip">
               <svg viewBox="0 0 24 24" fill="none"><path d="M8 7L3 12l5 5M16 7l5 5-5 5" stroke="#1F2D28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -648,8 +648,9 @@
           <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/></svg></div>
           <h3>Recurring Maintenance</h3>
           <p>A standard clean weekly, every other week, or every 4 weeks.</p>
+          <p id="recurring-benefit">After three completed, paid visits, choose a free add-on for visit four. We’ll clean inside your fridge or sweep your garage or patio.</p>
           <div class="from">from $140/visit for 1 bed, 1 bath, 500 sq ft</div>
-          <a class="service-link" href="#quoteForm" data-service="Standard Clean" aria-label="Get a quote for Recurring Maintenance">Get a quote <svg viewBox="0 0 24 24" fill="none" width="14" height="14"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="service-link" href="#quoteForm" data-service="Standard Clean" aria-describedby="recurring-benefit" aria-label="Get a quote for Recurring Maintenance">Get a quote <svg viewBox="0 0 24 24" fill="none" width="14" height="14"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <div class="service-card">
           <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 21V10.5L12 4l8 6.5V21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="currentColor" stroke-width="1.6"/></svg></div>
@@ -827,7 +828,7 @@
           </div>
 
           <div class="qb-field">
-            <div class="qb-label-row"><strong id="qbFreqLabel">Frequency</strong></div>
+            <div class="qb-label-row"><strong id="qbFreqLabel">Frequency</strong></div><small>Every completed, paid Standard Clean counts toward a <a href="#loyalty">free add-on on visit four</a>.</small>
             <div class="qb-freq" id="qbFreq" role="group" aria-labelledby="qbFreqLabel">
               <button type="button" class="qb-freq-opt is-active" data-label="One time" aria-pressed="true">One time</button>
               <button type="button" class="qb-freq-opt" data-label="Weekly" aria-pressed="false">Weekly</button>
@@ -1121,6 +1122,7 @@
               <option>Every other week</option>
               <option>Every 4 weeks</option>
             </select>
+            <small>Recurring Standard Cleans count toward a <a href="#loyalty">free add-on on visit four</a> after three completed, paid visits.</small>
           </div>
         </div>
 
@@ -1178,7 +1180,7 @@
           <li><a href="#services">Standard Clean</a></li>
           <li><a href="#services">Deep Clean</a></li>
           <li><a href="#services">Move In / Out</a></li>
-          <li><a href="#services">Recurring</a></li>
+          <li><a href="#services">Recurring</a><br><a href="#loyalty">Free add-on after 3 paid, completed visits</a></li>
           <li><a href="#services">Vacation Rental Turnover</a></li>
         </ul>
       </div>
