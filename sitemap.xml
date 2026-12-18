@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Only indexable pages. privacy, terms, work-with-us and interest-received are noindex: add one here only if its noindex is removed. -->
+<!-- Only indexable pages. privacy, terms and interest-received are noindex: add one only if its noindex is removed. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://homebasescleaning.com/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://homebasescleaning.com/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://homebasescleaning.com/work-with-us</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>
